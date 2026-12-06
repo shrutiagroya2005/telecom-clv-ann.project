@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer value estimator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="form-side">
+    <h1>What is this customer worth?</h1>
+    <p class="lead">Enter tenure, billing, contract and service history. Two neural networks estimate lifetime value and churn probability, then show what could raise the value.</p>
+    <form id="f"></form>
+    <button id="go" type="button">Estimate value</button>
+    <div class="batch">
+      <h2>Score a whole customer base</h2>
+      <p>Upload a CSV with the twelve profile columns. <a href="sample_customers.csv" download>Download a sample</a>.</p>
+      <input type="file" id="file" accept=".csv">
+      <button id="bgo" type="button">Score customers</button>
+      <div id="bsum" class="bsum" aria-live="polite"></div>
+    </div>
+  </section>
+  <section class="result-side" aria-live="polite">
+    <div id="empty">Fill in the customer profile and press Estimate value.</div>
+    <div id="out" hidden>
+      <div class="tags"><span class="seg" id="seg"></span><span class="seg" id="risk"></span></div>
+      <div class="amount" id="amt"></div>
+      <div class="band" id="band"></div>
+      <p id="act"></p>
+      <h3>Ways to raise this value</h3>
+      <ul id="lev" class="lev"></ul>
+    </div>
+    <div>
+      <h3>What drives value in this model</h3>
+      <div id="imp" class="imp"></div>
+      <dl id="m" class="metrics"></dl>
+    </div>
+  </section>
+</main>
+<footer>Trained on the IBM Telco Customer Churn sample dataset (7,043 customers). Dollar values in the dataset are converted to rupees at ₹93 per US dollar.</footer>
+<script src="app.js"></script>
+</body>
+</html>

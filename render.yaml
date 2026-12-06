@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: telecom-clv-ann
+    runtime: python
+    buildCommand: pip install -r requirements.txt && python backend/train.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+    startCommand: gunicorn --chdir backend app:app --bind 0.0.0.0:$PORT
