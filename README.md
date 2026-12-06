@@ -50,3 +50,4 @@ Or double-click `start.bat` (Windows) / run `./start.sh` (Mac, Linux).
 
 ## Deploy (Render)
 Connect the GitHub repo on render.com as a Blueprint. `render.yaml` installs dependencies, trains the models and starts gunicorn.
+Live demo: https://telecom-clv-ann-project.onrender.com
